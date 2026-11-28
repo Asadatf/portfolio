@@ -22,10 +22,10 @@ export class Constellation {
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.isMobile = window.matchMedia('(max-width: 760px)').matches;
 
-    this.count = this.isMobile ? 80 : 190;
-    // particle field stretches along the whole flight route (z +25 … -175)
-    this.bounds = new THREE.Vector3(40, 24, 100);
-    this.zCenter = -75;
+    this.count = this.isMobile ? 90 : 220;
+    // particle field stretches along the whole flight route (z +30 … -290)
+    this.bounds = new THREE.Vector3(40, 24, 160);
+    this.zCenter = -130;
     this.linkDistance = this.isMobile ? 8 : 7;
 
     this.scrollProgress = 0;
@@ -110,12 +110,12 @@ export class Constellation {
   _buildStarfield() {
     // distant static stars — always in view regardless of camera dolly,
     // so the sky never goes empty deep into the page
-    const starCount = this.isMobile ? 220 : 500;
+    const starCount = this.isMobile ? 260 : 650;
     const positions = new Float32Array(starCount * 3);
     for (let i = 0; i < starCount; i++) {
       positions[i * 3] = (Math.random() * 2 - 1) * 130;
       positions[i * 3 + 1] = (Math.random() * 2 - 1) * 80;
-      positions[i * 3 + 2] = 30 - Math.random() * 260;
+      positions[i * 3 + 2] = 30 - Math.random() * 360;
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
@@ -252,7 +252,7 @@ export class Constellation {
 
     // lines brighten slightly with scroll speed
     const v = Math.min(Math.abs(this.scrollVelocity), 1);
-    this.lineMaterial.opacity = 0.22 + v * 0.12;
+    this.lineMaterial.opacity = 0.14 + v * 0.12;
   }
 
   _updateColors() {

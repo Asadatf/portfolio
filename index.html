@@ -2,230 +2,206 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asad Tariq — Backend &amp; Data Engineer</title>
-  <meta name="description" content="Portfolio of Asad Tariq — Backend & Data Engineer. Associate Engineer II @ Disrupt. NestJS APIs, AWS lakehouses, Apache data stack. Take a flight through my solar system." />
-  <meta name="theme-color" content="#0a0e1a" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Asad Tariq — Software Engineer (Backend, Data &amp; LLM)</title>
+  <meta name="description" content="Asad Tariq, software engineer at Secure.com. A small solar system where each planet is a system I've worked on: a security data lakehouse, a risk engine, ticket sync and automation, and an AI SOC pipeline." />
+  <meta name="theme-color" content="#070a13" />
 
-  <!-- Open Graph / social cards (update og:url after deploying) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Asad Tariq — Backend & Data Engineer" />
-  <meta property="og:description" content="Associate Engineer II @ Disrupt · NestJS APIs, AWS lakehouses, Apache data stack. Take a flight through my solar system." />
+  <meta property="og:title" content="Asad Tariq — Software Engineer" />
+  <meta property="og:description" content="Backend, data engineering and LLM applications. Land on four worlds, one per system I've worked on." />
   <meta property="og:image" content="/og-card.png" />
-  <meta property="og:url" content="https://asadtariq.dev" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Asad Tariq — Backend & Data Engineer" />
-  <meta name="twitter:description" content="Associate Engineer II @ Disrupt · NestJS APIs, AWS lakehouses, Apache data stack." />
+  <meta name="twitter:title" content="Asad Tariq — Software Engineer" />
+  <meta name="twitter:description" content="Backend, data engineering and LLM applications." />
   <meta name="twitter:image" content="/og-card.png" />
 
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
-  <div class="loader" id="loader" aria-hidden="true">
-    <img class="loader__logo" src="/logo.png" alt="" />
-    <div class="loader__bar"><span></span></div>
-    <p class="loader__text">Initiating launch sequence</p>
-  </div>
-
   <canvas id="bg" aria-hidden="true"></canvas>
-  <div class="meteors" id="meteors" aria-hidden="true"></div>
-  <nav class="star-hud" id="starHud" aria-label="Star map navigation"></nav>
-
-  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scrollProgressBar"></div></div>
 
   <header class="nav" id="nav">
     <a class="nav__logo" href="#hero" aria-label="Asad Tariq — home">
-      <img class="nav__logo-img" src="/logo.png" alt="AT logo" />
+      <img src="/logo.png" alt="" width="34" height="34" />
     </a>
     <nav class="nav__links" id="navLinks" aria-label="Primary">
-      <a href="#hero" class="nav__link is-active" data-section="hero">Home</a>
-      <a href="#about" class="nav__link" data-section="about">About</a>
-      <a href="#skills" class="nav__link" data-section="skills">Skills</a>
-      <a href="#projects" class="nav__link" data-section="projects">Projects</a>
-      <a href="#education" class="nav__link" data-section="education">Education</a>
-      <a href="#career" class="nav__link" data-section="career">Career</a>
-      <a href="#contact" class="nav__link" data-section="contact">Contact</a>
+      <a href="#lakehouse" data-section="worlds">Worlds</a>
+      <a href="#logbook" data-section="logbook">Logbook</a>
+      <a href="#toolkit" data-section="toolkit">Toolkit</a>
+      <a href="#projects" data-section="projects">Projects</a>
+      <a href="#education" data-section="education">Education</a>
+      <a href="#contact" data-section="contact">Contact</a>
+      <a href="/resume.pdf" class="nav__resume" target="_blank" rel="noopener">Resume</a>
     </nav>
-    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
+    <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span>
     </button>
   </header>
 
+  <!-- where am I: current stop + worlds explored -->
+  <div class="hud" id="hud" aria-live="polite">
+    <span class="hud__dot" id="hudDot"></span>
+    <span class="hud__place" id="hudPlace">Launch</span>
+    <span class="hud__sep">·</span>
+    <span class="hud__count"><b id="hudCount">0</b>/4 worlds</span>
+  </div>
+  <nav class="route" id="route" aria-label="Flight route"></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <main>
-    <!-- ============ HERO : the origin star ============ -->
+    <!-- ============ LAUNCH ============ -->
     <section class="section hero" id="hero">
-      <div class="hero__inner">
-        <p class="hero__eyebrow reveal">Hi, my name is</p>
-        <h1 class="hero__name reveal">Asad Tariq<span class="accent">.</span></h1>
-        <h2 class="hero__tagline reveal">Backend &amp; Data Engineer</h2>
-        <p class="hero__subline reveal">Associate Engineer II @ Disrupt&nbsp;·&nbsp;Lakehouses &amp; APIs</p>
-        <p class="hero__blurb reveal">
-          I chart paths from raw data to reliable systems — building APIs,
-          pipelines, and products that matter.
+      <div class="wrap">
+        <p class="kicker reveal">Software Engineer · Backend, Data &amp; LLM applications</p>
+        <h1 class="hero__name reveal">Asad Tariq<span class="dot">.</span></h1>
+        <p class="hero__lead reveal">
+          I build REST APIs, data pipelines and LLM features on a multi-tenant
+          cybersecurity platform at <strong>Secure.com</strong>.
         </p>
+        <p class="hero__how reveal">
+          This site is a small solar system. Each big planet is one system I've worked on.
+          Scroll to fly, and land on all four.
+        </p>
+        <div class="hero__worlds reveal" id="heroWorlds"></div>
         <div class="hero__ctas reveal">
-          <a href="#projects" class="btn btn--primary">View Work</a>
-          <a href="#contact" class="btn btn--ghost">Contact</a>
-          <!-- Drop resume.pdf into public/ to make this live -->
-          <a href="/resume.pdf" class="btn btn--ghost" download>Download Resume</a>
+          <a href="#about" class="btn btn--primary">Start the flight <span aria-hidden="true">↓</span></a>
+          <a href="/resume.pdf" class="btn" target="_blank" rel="noopener">Resume</a>
         </div>
       </div>
-      <a class="hero__scroll-hint" href="#about" aria-label="Scroll to About">
-        <span class="hero__scroll-text">Begin the journey</span>
-        <span class="hero__scroll-line"></span>
-      </a>
     </section>
 
-    <!-- ============ ABOUT : first node ============ -->
+    <!-- ============ HOME PLANET ============ -->
     <section class="section" id="about">
-      <div class="section__inner">
-        <h2 class="section__title reveal"><span class="section__num">01</span> About</h2>
-        <div class="about">
-          <div class="about__photo-wrap reveal">
-            <div class="about__photo-ring" aria-hidden="true"></div>
-            <img class="about__photo" src="/asad.jpeg" alt="Asad Tariq" width="320" height="384" />
-          </div>
-          <div class="about__text reveal">
-            <p>
-              I'm a <strong>Backend &amp; Data Engineer</strong> at Disrupt.com (Secure.com),
-              where I started on the data side and grew into backend engineering.
-              Promoted to <strong>Associate Engineer II in March 2026</strong>, I work as a
-              backend engineer on one of the product's modules — spanning data to backend,
-              with product overviews alongside my manager and SMEs.
-            </p>
-            <p>
-              I love turning raw data into structured, reliable systems and shipping
-              products that matter. Along the way I've worked across the Apache data
-              suite — Spark, Airflow, Kafka, Trino, Hive, Iceberg — and the modern
-              web stack.
-            </p>
-            <p class="about__meta">
-              <span>📍 Karachi, Pakistan</span>
-              <span>🎓 B.Sc CS, FAST NUCES</span>
-            </p>
-            <div class="about__stats">
-              <div class="stat">
-                <span class="stat__value"><span class="stat__num" data-count="4">0</span>+</span>
-                <span class="stat__label">Years Coding</span>
-              </div>
-              <div class="stat">
-                <span class="stat__value"><span class="stat__num" data-count="20">0</span>+</span>
-                <span class="stat__label">Technologies</span>
-              </div>
-              <div class="stat">
-                <span class="stat__value"><span class="stat__num" data-count="4">0</span>×</span>
-                <span class="stat__label">Dean's List</span>
-              </div>
+      <div class="wrap about">
+        <div class="about__photo reveal">
+          <img src="/asad.jpeg" alt="Asad Tariq" width="300" height="364" loading="lazy" />
+        </div>
+        <div class="about__text">
+          <p class="kicker reveal">Home planet</p>
+          <h2 class="title reveal">Hi, I'm Asad.</h2>
+          <p class="reveal">
+            I'm an Associate Engineer II at Secure.com (Disrupt.com) in Karachi, working on the
+            engineering team behind a multi-tenant cybersecurity SaaS platform. I started on the
+            data side, building lakehouse pipelines, and now work across NestJS APIs, PySpark
+            jobs and LLM features on Amazon Bedrock.
+          </p>
+          <p class="reveal">
+            I like the part where messy data turns into something a person can act on.
+          </p>
+          <dl class="facts reveal">
+            <div><dt>1.5+</dt><dd>years building software</dd></div>
+            <div><dt>~450</dt><dd>merged PRs, 17 repos<sup>*</sup></dd></div>
+            <div><dt>4×</dt><dd>Dean's List, FAST NUCES</dd></div>
+          </dl>
+          <p class="footnote reveal">* Includes ports between branches.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE FOUR WORLDS (rendered from src/data/worlds.js) ============ -->
+    <div id="worlds"></div>
+
+    <!-- ============ LOGBOOK ============ -->
+    <section class="section" id="logbook">
+      <div class="wrap">
+        <p class="kicker reveal">Logbook</p>
+        <h2 class="title reveal">Where I've worked</h2>
+        <ol class="logbook" id="logbookList">
+          <li class="logbook__item reveal">
+            <span class="logbook__when">Mar 2026 — Present</span>
+            <div>
+              <h3>Associate Engineer II <span class="logbook__org">· Secure.com (Disrupt.com)</span></h3>
+              <p>Risk engineering team: risk management APIs and pipelines, then ticket sync, automation and the AI SOC pipeline.</p>
+              <p class="logbook__worlds" data-worlds="risk integrations soc"></p>
             </div>
-          </div>
-        </div>
+          </li>
+          <li class="logbook__item reveal">
+            <span class="logbook__when">Aug 2025 — Mar 2026</span>
+            <div>
+              <h3>Associate Engineer <span class="logbook__org">· Secure.com (Disrupt.com)</span></h3>
+              <p>Multi-cloud ingestion pipelines on a Spark, Iceberg, Hive Metastore and Trino lakehouse.</p>
+              <p class="logbook__worlds" data-worlds="lakehouse"></p>
+            </div>
+          </li>
+          <li class="logbook__item reveal">
+            <span class="logbook__when">Jun 2025 — Aug 2025</span>
+            <div>
+              <h3>Associate Software Developer <span class="logbook__org">· Empiric Technology</span></h3>
+              <p>Backend services and REST APIs in ASP.NET Core for internal and client applications.</p>
+            </div>
+          </li>
+          <li class="logbook__item reveal">
+            <span class="logbook__when">Feb 2025 — Jun 2025</span>
+            <div>
+              <h3>Trainee Software Developer <span class="logbook__org">· Empiric Technology</span></h3>
+              <p>Next.js and React features with CMS integration for client websites and a chatbot application.</p>
+            </div>
+          </li>
+          <li class="logbook__item reveal">
+            <span class="logbook__when">Oct 2024 — Dec 2024</span>
+            <div>
+              <h3>Full Stack Developer Intern (MERN) <span class="logbook__org">· 10Pearls</span></h3>
+              <p>Note-taking app with authentication and CRUD: React, Node.js, Express, MongoDB, JWT, tested with Vitest.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- ============ SKILLS : satellite clusters ============ -->
-    <section class="section" id="skills">
-      <div class="section__inner">
-        <h2 class="section__title reveal"><span class="section__num">02</span> Skills</h2>
-        <p class="section__lead reveal">My tech, in orbit — hover any moon to see where it's been. 🛰️</p>
-        <div class="skills-orbit reveal" id="skillsOrbit" hidden></div>
-        <div class="skills" id="skillsGrid">
-          <div class="skill-cluster reveal" style="--float-delay: 0s">
-            <h3 class="skill-cluster__title"><span class="skill-cluster__icon">⌨️</span> Languages</h3>
-            <ul class="chips">
-              <li>C#</li><li>JavaScript</li><li>TypeScript</li><li>Python</li>
-            </ul>
-          </div>
-          <div class="skill-cluster reveal" style="--float-delay: 1.2s">
-            <h3 class="skill-cluster__title"><span class="skill-cluster__icon">🌐</span> Web &amp; Frameworks</h3>
-            <ul class="chips">
-              <li>React</li><li>Next.js</li><li>Node.js</li><li>NestJS</li>
-              <li>Express</li><li>ASP.NET</li><li>Phaser.js</li>
-            </ul>
-          </div>
-          <div class="skill-cluster reveal" style="--float-delay: 2.4s">
-            <h3 class="skill-cluster__title"><span class="skill-cluster__icon">☁️</span> Data &amp; Cloud</h3>
-            <ul class="chips">
-              <li>AWS</li><li>GCP</li><li>Azure</li><li>Apache Airflow</li>
-              <li>Kafka</li><li>Spark</li><li>Trino</li><li>Hive</li><li>Iceberg</li>
-            </ul>
-          </div>
-          <div class="skill-cluster reveal" style="--float-delay: 3.6s">
-            <h3 class="skill-cluster__title"><span class="skill-cluster__icon">🗄️</span> Databases, CMS &amp; Tools</h3>
-            <ul class="chips">
-              <li>MongoDB</li><li>PostgreSQL</li><li>Strapi</li><li>Payload CMS</li>
-              <li>Git</li><li>Vite</li><li>Vercel</li>
-            </ul>
-          </div>
-        </div>
+    <!-- ============ TOOLKIT ============ -->
+    <section class="section" id="toolkit">
+      <div class="wrap">
+        <p class="kicker reveal">Toolkit</p>
+        <h2 class="title reveal">What I work with</h2>
+        <div class="toolkit" id="toolkitGrid"></div>
       </div>
     </section>
 
-    <!-- ============ PROJECTS : constellation of stars ============ -->
+    <!-- ============ PROJECTS ============ -->
     <section class="section" id="projects">
-      <div class="section__inner">
-        <h2 class="section__title reveal"><span class="section__num">03</span> Projects</h2>
+      <div class="wrap">
+        <p class="kicker reveal">Projects</p>
+        <h2 class="title reveal">Built outside work</h2>
         <div class="projects">
-          <article class="project-card reveal">
-            <div class="project-card__top">
-              <h3 class="project-card__title">Speech Emotion Recognition</h3>
-              <span class="badge badge--soon">Demo: Private</span>
-            </div>
-            <p class="project-card__desc">
-              Full-stack AI web app detecting <strong>7 emotions</strong> from speech using
-              CNN + HuBERT trained on RAVDESS — with live waveform visualization and
-              PDF report export.
-            </p>
-            <ul class="chips chips--small">
-              <li>React</li><li>TypeScript</li><li>Node.js</li><li>Python</li><li>TensorFlow</li>
-            </ul>
-            <div class="project-card__links">
-              <a class="btn btn--small btn--ghost" href="https://github.com/Asadatf/Asadatf" target="_blank" rel="noopener">GitHub ↗</a>
-            </div>
+          <article class="card project reveal">
+            <h3>CyberFort</h3>
+            <p class="project__meta">Final year project</p>
+            <p>A web platform that teaches cybersecurity through quizzes and scenario-based 2D games.</p>
+            <p class="tags">React · Node.js · MongoDB · Phaser.js</p>
           </article>
-
-          <article class="project-card reveal">
-            <div class="project-card__top">
-              <h3 class="project-card__title">CyberFort</h3>
-              <span class="badge badge--soon">Demo: Private</span>
-            </div>
-            <p class="project-card__desc">
-              Gamified cybersecurity learning platform (Final Year Project) — quizzes and
-              2D scenario games like <strong>Network Defender</strong> and
-              <strong>CyberFortress</strong> for hands-on security education.
-            </p>
-            <ul class="chips chips--small">
-              <li>React</li><li>Node.js</li><li>MongoDB</li><li>Phaser.js</li><li>Vite</li><li>Vercel</li>
-            </ul>
-            <div class="project-card__links">
-              <a class="btn btn--small btn--ghost" href="https://github.com/Asadatf/Asadatf" target="_blank" rel="noopener">GitHub ↗</a>
-            </div>
+          <article class="card project reveal">
+            <h3>Speech Emotion Recognition</h3>
+            <p class="project__meta">AI web app</p>
+            <p>Detects seven emotions from speech with a CNN and HuBERT trained on RAVDESS, with a live waveform view and PDF report export.</p>
+            <p class="tags">React · TypeScript · Node.js · Python · TensorFlow</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ EDUCATION : the school bus route ============ -->
+    <!-- ============ EDUCATION : the bus route ============ -->
     <section class="section" id="education">
-      <div class="section__inner">
-        <h2 class="section__title reveal"><span class="section__num">04</span> Education</h2>
-        <p class="section__lead reveal">Hop on — the bus runs from home all the way to a CS degree. 🚌</p>
+      <div class="wrap">
+        <p class="kicker reveal">Education</p>
+        <h2 class="title reveal">The bus route to a CS degree</h2>
 
         <div class="edu-road reveal" aria-hidden="true">
           <div class="edu-road__line"></div>
           <div class="edu-bus" id="eduBus">🚌</div>
-          <div class="edu-stop" style="--pos: 2%" data-stop="0">
+          <div class="edu-stop" style="--pos: 3%" data-stop="0">
             <span class="edu-stop__icon">🏠</span>
             <span class="edu-stop__label">Home</span>
           </div>
-          <div class="edu-stop" style="--pos: 34%" data-stop="1">
+          <div class="edu-stop" style="--pos: 35%" data-stop="1">
             <span class="edu-figure">
               <img class="edu-figure__img edu-figure__img--wave" src="/avatar-school.png" alt="Asad as a schoolboy, waving" loading="lazy"
-                   tabindex="0" role="button" data-tag="Hey, that's lil' me at Sadequain Grammar! 👋 Already collecting books… and the Highest Achiever in CAIE 2018 badge 😎" />
+                   tabindex="0" role="button" data-tag="Lil' me at Sadequain Grammar. Highest Achiever in CAIE 2018." />
             </span>
             <span class="edu-stop__icon">🏫</span>
             <span class="edu-stop__label">School</span>
@@ -233,144 +209,57 @@
           <div class="edu-stop" style="--pos: 66%" data-stop="2">
             <span class="edu-figure">
               <img class="edu-figure__img edu-figure__img--bob" src="/avatar-college.png" alt="Asad as a college student, thumbs up" loading="lazy"
-                   tabindex="0" role="button" data-tag="A-Levels era at Foundation Public School 👍 Surviving physics, plotting my way into engineering." />
+                   tabindex="0" role="button" data-tag="A Levels at Foundation Public School. Surviving physics, heading for engineering." />
             </span>
             <span class="edu-stop__icon">📚</span>
             <span class="edu-stop__label">College</span>
           </div>
-          <div class="edu-stop" style="--pos: 98%" data-stop="3">
+          <div class="edu-stop" style="--pos: 97%" data-stop="3">
             <span class="edu-figure">
-              <img class="edu-figure__img edu-figure__img--sway" src="/avatar-uni.png" alt="Asad as a university student with his FAST laptop" loading="lazy"
-                   tabindex="0" role="button" data-tag="FAST NUCES me 🎓 All-black fit, laptop full of code, head full of dreams — 4× Dean's List along the way ✨" />
+              <img class="edu-figure__img edu-figure__img--sway" src="/avatar-uni.png" alt="Asad as a university student with his laptop" loading="lazy"
+                   tabindex="0" role="button" data-tag="FAST NUCES. Laptop full of code, four Dean's Lists along the way." />
             </span>
             <span class="edu-stop__icon">🎓</span>
             <span class="edu-stop__label">University</span>
           </div>
-          <div class="edu-celebrate" id="eduCelebrate" hidden>🎓 You made it to university!</div>
+          <div class="edu-celebrate" id="eduCelebrate" hidden>You made it to university 🎓</div>
         </div>
-
-        <p class="edu-hint reveal">The bus drives itself as you scroll — or grab it and drag it along the road 🚌</p>
+        <p class="hint reveal">The bus drives as you scroll. You can also drag it.</p>
 
         <div class="edu-cards">
-          <article class="edu-card reveal" data-stop-card="0">
-            <span class="edu-card__icon">🏠</span>
-            <h3 class="edu-card__title">Home</h3>
-            <p class="edu-card__detail">Karachi, Pakistan — where the journey (and the curiosity) began.</p>
+          <article class="card edu-card reveal">
+            <span class="edu-card__date">B.Sc Computer Science · 2021 – 2025</span>
+            <h3>FAST NUCES, Karachi</h3>
+            <p>GPA 3.45 / 4.0 · Dean's List of Honor: Fall 2021, Spring 2022, Spring 2023, Fall 2024</p>
           </article>
-          <article class="edu-card reveal" data-stop-card="1">
-            <span class="edu-card__icon">🏫</span>
-            <h3 class="edu-card__title">Sadequain Grammar School</h3>
-            <span class="edu-card__date">GCE O Levels · 2018</span>
-            <p class="edu-card__detail"><strong>Highest Achiever in CAIE 2018</strong></p>
-          </article>
-          <article class="edu-card reveal" data-stop-card="2">
-            <span class="edu-card__icon">📚</span>
-            <h3 class="edu-card__title">Foundation Public School</h3>
+          <article class="card edu-card reveal">
             <span class="edu-card__date">GCE A Levels</span>
-            <p class="edu-card__detail">The bridge from school to engineering.</p>
+            <h3>Foundation Public School</h3>
+            <p>The bridge from school to engineering.</p>
           </article>
-          <article class="edu-card reveal" data-stop-card="3">
-            <span class="edu-card__icon">🎓</span>
-            <h3 class="edu-card__title">FAST NUCES, Karachi</h3>
-            <span class="edu-card__date">B.Sc Computer Science · 2021 — 2025</span>
-            <p class="edu-card__detail">GPA 3.45 / 4.0 · <strong>4× Dean's List of Honor</strong> (Fall '21, Spring '22, Spring '23, Fall '24)</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CAREER : the winding pathway (showpiece) ============ -->
-    <section class="section section--journey" id="career">
-      <div class="section__inner">
-        <h2 class="section__title reveal"><span class="section__num">05</span> Career</h2>
-        <p class="section__lead reveal">From intern to Associate Engineer II — hitch a ride on the mothership, planet to planet. 🛸</p>
-
-        <div class="timeline" id="timeline">
-          <div class="timeline__spine" aria-hidden="true"><div class="timeline__spine-fill" id="spineFill"></div></div>
-          <div class="timeline__ufo" id="careerUfo" aria-hidden="true">🛸</div>
-
-          <article class="milestone" data-milestone="0">
-            <div class="milestone__node" aria-hidden="true"></div>
-            <div class="milestone__card">
-              <span class="milestone__date">Oct 2024 — Dec 2024</span>
-              <h3 class="milestone__title">10Pearls</h3>
-              <p class="milestone__role">Full-Stack MERN Developer Intern</p>
-              <ul class="milestone__points">
-                <li>Note-taking app with auth &amp; CRUD — React, Node, Express, MongoDB, JWT, Vitest</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="milestone" data-milestone="1">
-            <div class="milestone__node" aria-hidden="true"></div>
-            <div class="milestone__card">
-              <span class="milestone__date">Feb 2025 — Jun 2025</span>
-              <h3 class="milestone__title">Empiric Technology</h3>
-              <p class="milestone__role">Trainee Software Developer (MERN / Next.js)</p>
-              <ul class="milestone__points">
-                <li>Full-stack development with Next.js, React and .NET</li>
-                <li>API development, CMS integration, web deployments</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="milestone" data-milestone="2">
-            <div class="milestone__node" aria-hidden="true"></div>
-            <div class="milestone__card">
-              <span class="milestone__date">Jun 2025 — Aug 2025</span>
-              <h3 class="milestone__title">Empiric Technology</h3>
-              <p class="milestone__role">Associate Software Developer</p>
-              <ul class="milestone__points">
-                <li>.NET backend for API integrations and services</li>
-                <li>Next.js / React projects with CMS integration</li>
-                <li>Chatbot and web application enhancements</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="milestone" data-milestone="3">
-            <div class="milestone__node" aria-hidden="true"></div>
-            <div class="milestone__card">
-              <span class="milestone__date">Aug 2025 — Mar 2026</span>
-              <h3 class="milestone__title">Disrupt.com <span class="milestone__org">(Secure.com)</span></h3>
-              <p class="milestone__role">Associate Engineer · Data → Backend</p>
-              <ul class="milestone__points">
-                <li>Joined on the data side — Airflow DAGs orchestrating pipelines into Gold-layer tables</li>
-                <li>Spark, Kafka, Trino, Hive Metastore &amp; Iceberg on an AWS lakehouse</li>
-                <li>Grew into backend engineering — NestJS REST APIs on the core team</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="milestone" data-milestone="4">
-            <div class="milestone__node" aria-hidden="true"></div>
-            <div class="milestone__card">
-              <span class="milestone__date">Mar 2026 — Present</span>
-              <h3 class="milestone__title">Disrupt.com <span class="milestone__org">(Secure.com)</span></h3>
-              <p class="milestone__role"><strong>Associate Engineer II</strong> <span class="badge badge--promo">Promotion</span></p>
-              <ul class="milestone__points">
-                <li>Backend engineer on one of the product's modules</li>
-                <li>Spanning the stack from data to backend</li>
-                <li>Product overviews alongside manager and SMEs</li>
-              </ul>
-            </div>
+          <article class="card edu-card reveal">
+            <span class="edu-card__date">GCE O Levels · 2018</span>
+            <h3>Sadequain Grammar School</h3>
+            <p>Highest Achiever in CAIE 2018.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ CONTACT : the destination ============ -->
-    <section class="section section--contact" id="contact">
-      <div class="section__inner section__inner--narrow">
-        <h2 class="section__title section__title--center reveal"><span class="section__num">06</span> Contact</h2>
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="wrap wrap--narrow">
+        <p class="kicker reveal">Last stop</p>
+        <h2 class="title reveal">Let's talk</h2>
+        <p class="contact__status reveal" id="tourStatus"></p>
         <p class="contact__lead reveal">
-          The paths converge here. Whether it's backend systems, data pipelines,
-          or just a good engineering conversation — my inbox is open.
+          Backend systems, data pipelines, LLM features, or just a good engineering
+          conversation. My inbox is open.
         </p>
         <div class="contact__actions reveal">
-          <a class="btn btn--primary" href="mailto:asad.tariqatf@gmail.com">Say Hello</a>
-          <a class="btn btn--ghost" href="https://linkedin.com/in/asad-tariq-atf" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="btn btn--ghost" href="https://github.com/Asadatf/Asadatf" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn btn--primary" href="mailto:asad.tariqatf@gmail.com">asad.tariqatf@gmail.com</a>
+          <a class="btn" href="https://linkedin.com/in/asad-tariq-atf" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/Asadatf" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
     </section>
@@ -385,16 +274,8 @@
     </figure>
   </div>
 
-  <button class="to-top" id="toTop" aria-label="Back to top">
-    <svg class="to-top__ring" viewBox="0 0 48 48" aria-hidden="true">
-      <circle class="to-top__ring-track" cx="24" cy="24" r="21" />
-      <circle class="to-top__ring-fill" cx="24" cy="24" r="21" id="toTopRing" />
-    </svg>
-    <span class="to-top__rocket">🚀</span>
-  </button>
-
   <footer class="footer">
-    <p>© 2026 Asad Tariq · Built with Three.js, charted among the stars</p>
+    <p>© 2026 Asad Tariq · Built with Three.js and Vite</p>
   </footer>
 
   <script type="module" src="/src/main.js"></script>
