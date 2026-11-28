@@ -353,7 +353,7 @@ export class SolarSystem {
         // content column instead of behind the text. Worlds get a close-up;
         // the small bodies are seen from further off so they stay in the back.
         const world = p.r > 3;
-        const sideShift = this.isMobile ? -3.5 : world ? -9 : -11;
+        const sideShift = this.isMobile ? -7.5 : world ? -9 : -11;
         const dist = world ? p.r * 3 + 7 : 20;
         return {
           pos: new THREE.Vector3(p.pos.x * 0.45, p.pos.y + 1.5, p.pos.z + dist * pull),

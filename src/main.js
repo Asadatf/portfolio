@@ -28,6 +28,13 @@ const ICONS = {
   TypeORM: SIMPLE('typeorm'),
   Spark: DEVICON('apachespark'),
   'Apache Airflow': DEVICON('apacheairflow'),
+  Airflow: DEVICON('apacheairflow'),
+  PySpark: DEVICON('apachespark'),
+  'ASP.NET': DEVICON('dotnetcore'),
+  Vitest: SIMPLE('vitest'),
+  JWT: SIMPLE('jsonwebtokens', 'white'),
+  'Phaser.js': '/icons/phaser.png',
+  TensorFlow: DEVICON('tensorflow'),
   Kafka: SIMPLE('apachekafka', 'white'),
   Iceberg: '/icons/iceberg.svg',
   Trino: SIMPLE('trino'),
@@ -62,48 +69,28 @@ const chip = (name) => {
   return `<li>${img}${esc(name)}</li>`;
 };
 
-// ---------- Render the four worlds ----------
-const worldsHost = $('#worlds');
-worldsHost.outerHTML = WORLDS.map(
+// ---------- Render the four worlds as short case studies ----------
+$('#worlds').outerHTML = WORLDS.map(
   (w) => `
   <section class="section world" id="${w.id}" style="--accent:${w.accent}" data-world>
     <div class="wrap">
-      <header class="world__head">
-        <p class="kicker reveal"><span class="world__num">World ${w.num}</span> · ${esc(w.period)} · ${esc(w.role)}</p>
-        <h2 class="title reveal">${esc(w.name)}</h2>
-        <p class="world__tagline reveal">${esc(w.tagline)}</p>
-        <p class="world__planet reveal"><span class="world__glyph" aria-hidden="true"></span>${esc(w.planetNote)}</p>
-      </header>
-
-      <div class="world__flows reveal">${w.flows.map((f, i) => renderFlow(f, i, w.id)).join('')}</div>
-
-      <div class="world__grid">
-        <div class="world__log reveal">
-          <h3 class="sub">Mission log</h3>
-          ${w.log
-            .map(
-              (e, i) => `
-            <details class="mlog"${i === 0 ? ' open' : ''}>
-              <summary><span class="mlog__when">${esc(e.when)}</span><span class="mlog__what">${esc(e.what)}</span></summary>
-              <ul>${e.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>
-            </details>`
-            )
-            .join('')}
-        </div>
-        <aside class="world__side reveal">
-          <h3 class="sub">Moons <span class="sub__note">the tech in orbit</span></h3>
-          <ul class="chips">${w.moons.map(chip).join('')}</ul>
-          <h3 class="sub">Learned here</h3>
-          <ul class="learned">${w.learned.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
-        </aside>
+      <p class="kicker reveal"><span class="world__num">${w.num}</span> Selected work · ${esc(w.period)}</p>
+      <h2 class="title reveal">${esc(w.name)}</h2>
+      <div class="case reveal">
+        <p class="case__problem">${esc(w.problem)}</p>
+        <p class="case__stat"><span class="case__big">${esc(w.highlight.big)}</span><span class="case__small">${esc(w.highlight.small)}</span></p>
+        <p class="case__built">${esc(w.built)}</p>
+        <ul class="chips">${w.tags.map(chip).join('')}</ul>
       </div>
+      <div class="reveal">${renderFlow(w.flow, 0, w.id)}</div>
+      <p class="world__planet reveal"><span class="world__glyph" aria-hidden="true"></span>${esc(w.planetNote)}</p>
     </div>
   </section>`
 ).join('');
 
 const flowControllers = {};
 WORLDS.forEach((w) => {
-  flowControllers[w.id] = w.flows.map((f, i) => wireFlow($(`#${w.id}-flow-${i}`), f, { reducedMotion }));
+  flowControllers[w.id] = [wireFlow($(`#${w.id}-flow-0`), w.flow, { reducedMotion })];
 });
 
 // hero: the four worlds as quick jumps
@@ -111,30 +98,17 @@ $('#heroWorlds').innerHTML = WORLDS.map(
   (w) => `<a href="#${w.id}" style="--accent:${w.accent}" data-world-chip="${w.id}"><i></i>${esc(w.name.replace('The ', ''))}</a>`
 ).join('');
 
-// logbook: which worlds each role visited
-$$('.logbook__worlds').forEach((el) => {
-  el.innerHTML =
-    'Worlds: ' +
-    el.dataset.worlds
-      .split(' ')
-      .map((id) => WORLDS.find((w) => w.id === id))
-      .map((w) => `<a href="#${w.id}" style="--accent:${w.accent}">${esc(w.name.replace('The ', ''))}</a>`)
-      .join('');
+// experience: tech tags + links to the worlds each role worked on
+$$('[data-tags]').forEach((el) => {
+  el.innerHTML = el.dataset.tags.split(',').map((t) => chip(t.trim())).join('');
 });
-
-// ---------- Toolkit ----------
-const TOOLKIT = [
-  { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'SQL', 'C#'] },
-  { label: 'Backend', items: ['NestJS', 'Node.js', 'Express', 'ASP.NET Core', 'TypeORM', 'REST APIs', 'Server-Sent Events', 'Webhooks'] },
-  { label: 'Data engineering', items: ['Spark', 'Apache Airflow', 'Kafka', 'Iceberg', 'NiFi', 'Flink', 'Trino', 'Hive Metastore'] },
-  { label: 'AI and LLM', items: ['Amazon Bedrock', 'Prompt engineering', 'LLM evaluation', 'MCP', 'AI agents', 'Claude Code'] },
-  { label: 'Databases', items: ['PostgreSQL', 'MongoDB', 'SQL Server'] },
-  { label: 'Cloud and DevOps', items: ['AWS', 'Azure', 'GCP', 'Kubernetes', 'Docker', 'Jenkins', 'Git', 'SonarQube', 'Vault'] },
-  { label: 'Frontend and tools', items: ['React', 'Next.js', 'OpenTelemetry', 'PostHog', 'Windmill', 'Jira', 'Asana'] },
-];
-$('#toolkitGrid').innerHTML = TOOLKIT.map(
-  (g) => `<div class="toolkit__group reveal"><h3 class="sub">${esc(g.label)}</h3><ul class="chips">${g.items.map(chip).join('')}</ul></div>`
-).join('');
+$$('.logbook__worlds').forEach((el) => {
+  el.innerHTML = el.dataset.worlds
+    .split(' ')
+    .map((id) => WORLDS.find((w) => w.id === id))
+    .map((w) => `<a href="#${w.id}" style="--accent:${w.accent}"><i></i>${esc(w.name.replace('The ', ''))}</a>`)
+    .join('');
+});
 
 // ---------- Three.js scene ----------
 const canvas = $('#bg');

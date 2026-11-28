@@ -31,9 +31,9 @@
       <img src="/logo.png" alt="" width="34" height="34" />
     </a>
     <nav class="nav__links" id="navLinks" aria-label="Primary">
-      <a href="#lakehouse" data-section="worlds">Worlds</a>
-      <a href="#logbook" data-section="logbook">Logbook</a>
-      <a href="#toolkit" data-section="toolkit">Toolkit</a>
+      <a href="#about" data-section="about">About</a>
+      <a href="#lakehouse" data-section="worlds">Work</a>
+      <a href="#logbook" data-section="logbook">Experience</a>
       <a href="#projects" data-section="projects">Projects</a>
       <a href="#education" data-section="education">Education</a>
       <a href="#contact" data-section="contact">Contact</a>
@@ -61,12 +61,10 @@
         <p class="kicker reveal">Software Engineer · Backend, Data &amp; LLM applications</p>
         <h1 class="hero__name reveal">Asad Tariq<span class="dot">.</span></h1>
         <p class="hero__lead reveal">
-          I build REST APIs, data pipelines and LLM features on a multi-tenant
-          cybersecurity platform at <strong>Secure.com</strong>.
+          I build the backend and data systems behind a cybersecurity platform at <strong>Secure.com</strong>.
         </p>
         <p class="hero__how reveal">
-          This site is a small solar system. Each big planet is one system I've worked on.
-          Scroll to fly, and land on all four.
+          Each big planet here is one of them. Scroll to fly there.
         </p>
         <div class="hero__worlds reveal" id="heroWorlds"></div>
         <div class="hero__ctas reveal">
@@ -83,23 +81,21 @@
           <img src="/asad.jpeg" alt="Asad Tariq" width="300" height="364" loading="lazy" />
         </div>
         <div class="about__text">
-          <p class="kicker reveal">Home planet</p>
+          <p class="kicker reveal">About</p>
           <h2 class="title reveal">Hi, I'm Asad.</h2>
           <p class="reveal">
-            I'm an Associate Engineer II at Secure.com (Disrupt.com) in Karachi, working on the
-            engineering team behind a multi-tenant cybersecurity SaaS platform. I started on the
-            data side, building lakehouse pipelines, and now work across NestJS APIs, PySpark
-            jobs and LLM features on Amazon Bedrock.
+            I'm a software engineer in Karachi. I joined Secure.com on the data side, wiring
+            cloud security data into a lakehouse, and gradually moved up the stack into the
+            APIs and LLM features that sit on top of it.
           </p>
           <p class="reveal">
-            I like the part where messy data turns into something a person can act on.
+            The part I enjoy most is the moment messy data turns into something a person can
+            act on: a risk with an owner, an alert that explains itself, a ticket that stays in sync.
           </p>
-          <dl class="facts reveal">
-            <div><dt>1.5+</dt><dd>years building software</dd></div>
-            <div><dt>~450</dt><dd>merged PRs, 17 repos<sup>*</sup></dd></div>
-            <div><dt>4×</dt><dd>Dean's List, FAST NUCES</dd></div>
-          </dl>
-          <p class="footnote reveal">* Includes ports between branches.</p>
+          <p class="reveal">
+            Before this I built web apps at Empiric Technology and 10Pearls, and studied
+            computer science at FAST NUCES.
+          </p>
         </div>
       </div>
     </section>
@@ -107,59 +103,39 @@
     <!-- ============ THE FOUR WORLDS (rendered from src/data/worlds.js) ============ -->
     <div id="worlds"></div>
 
-    <!-- ============ LOGBOOK ============ -->
+    <!-- ============ EXPERIENCE ============ -->
     <section class="section" id="logbook">
       <div class="wrap">
-        <p class="kicker reveal">Logbook</p>
+        <p class="kicker reveal">Experience</p>
         <h2 class="title reveal">Where I've worked</h2>
-        <ol class="logbook" id="logbookList">
+        <ol class="logbook">
           <li class="logbook__item reveal">
-            <span class="logbook__when">Mar 2026 — Present</span>
+            <span class="logbook__when">2025 — Now</span>
             <div>
-              <h3>Associate Engineer II <span class="logbook__org">· Secure.com (Disrupt.com)</span></h3>
-              <p>Risk engineering team: risk management APIs and pipelines, then ticket sync, automation and the AI SOC pipeline.</p>
-              <p class="logbook__worlds" data-worlds="risk integrations soc"></p>
+              <h3>Associate Engineer II <span class="logbook__org">· Secure.com</span></h3>
+              <p>Promoted in March 2026. I work on the risk engineering team, building APIs and data pipelines across the risk, ticketing and AI SOC parts of the platform. Joined in August 2025 as an Associate Engineer on the data team.</p>
+              <ul class="chips chips--small" data-tags="NestJS, TypeScript, Python, PySpark, Airflow, Kafka, Iceberg, Amazon Bedrock"></ul>
+              <p class="logbook__worlds" data-worlds="lakehouse risk integrations soc"></p>
             </div>
           </li>
           <li class="logbook__item reveal">
-            <span class="logbook__when">Aug 2025 — Mar 2026</span>
+            <span class="logbook__when">2025</span>
             <div>
-              <h3>Associate Engineer <span class="logbook__org">· Secure.com (Disrupt.com)</span></h3>
-              <p>Multi-cloud ingestion pipelines on a Spark, Iceberg, Hive Metastore and Trino lakehouse.</p>
-              <p class="logbook__worlds" data-worlds="lakehouse"></p>
+              <h3>Software Developer <span class="logbook__org">· Empiric Technology</span></h3>
+              <p>Started as a trainee building Next.js and React features for client websites and a chatbot, then moved to backend services and REST APIs in ASP.NET Core.</p>
+              <ul class="chips chips--small" data-tags="ASP.NET, C#, Next.js, React"></ul>
             </div>
           </li>
           <li class="logbook__item reveal">
-            <span class="logbook__when">Jun 2025 — Aug 2025</span>
+            <span class="logbook__when">2024</span>
             <div>
-              <h3>Associate Software Developer <span class="logbook__org">· Empiric Technology</span></h3>
-              <p>Backend services and REST APIs in ASP.NET Core for internal and client applications.</p>
-            </div>
-          </li>
-          <li class="logbook__item reveal">
-            <span class="logbook__when">Feb 2025 — Jun 2025</span>
-            <div>
-              <h3>Trainee Software Developer <span class="logbook__org">· Empiric Technology</span></h3>
-              <p>Next.js and React features with CMS integration for client websites and a chatbot application.</p>
-            </div>
-          </li>
-          <li class="logbook__item reveal">
-            <span class="logbook__when">Oct 2024 — Dec 2024</span>
-            <div>
-              <h3>Full Stack Developer Intern (MERN) <span class="logbook__org">· 10Pearls</span></h3>
-              <p>Note-taking app with authentication and CRUD: React, Node.js, Express, MongoDB, JWT, tested with Vitest.</p>
+              <h3>Full Stack Intern <span class="logbook__org">· 10Pearls</span></h3>
+              <p>Built a note-taking app with authentication on the MERN stack, tested with Vitest.</p>
+              <ul class="chips chips--small" data-tags="React, Node.js, MongoDB, JWT, Vitest"></ul>
             </div>
           </li>
         </ol>
-      </div>
-    </section>
-
-    <!-- ============ TOOLKIT ============ -->
-    <section class="section" id="toolkit">
-      <div class="wrap">
-        <p class="kicker reveal">Toolkit</p>
-        <h2 class="title reveal">What I work with</h2>
-        <div class="toolkit" id="toolkitGrid"></div>
+        <a class="more reveal" href="/resume.pdf" target="_blank" rel="noopener">View full résumé <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -169,18 +145,18 @@
         <p class="kicker reveal">Projects</p>
         <h2 class="title reveal">Built outside work</h2>
         <div class="projects">
-          <article class="card project reveal">
-            <h3>CyberFort</h3>
+          <a class="card project reveal" href="https://github.com/Asadatf" target="_blank" rel="noopener">
             <p class="project__meta">Final year project</p>
-            <p>A web platform that teaches cybersecurity through quizzes and scenario-based 2D games.</p>
-            <p class="tags">React · Node.js · MongoDB · Phaser.js</p>
-          </article>
-          <article class="card project reveal">
-            <h3>Speech Emotion Recognition</h3>
+            <h3>CyberFort <span class="project__arrow" aria-hidden="true">↗</span></h3>
+            <p>Teaches cybersecurity through quizzes and scenario-based 2D games.</p>
+            <ul class="chips chips--small" data-tags="React, Node.js, MongoDB, Phaser.js"></ul>
+          </a>
+          <a class="card project reveal" href="https://github.com/Asadatf" target="_blank" rel="noopener">
             <p class="project__meta">AI web app</p>
-            <p>Detects seven emotions from speech with a CNN and HuBERT trained on RAVDESS, with a live waveform view and PDF report export.</p>
-            <p class="tags">React · TypeScript · Node.js · Python · TensorFlow</p>
-          </article>
+            <h3>Speech Emotion Recognition <span class="project__arrow" aria-hidden="true">↗</span></h3>
+            <p>Hears seven emotions in a voice clip, using a CNN and HuBERT trained on RAVDESS, with a live waveform and PDF report.</p>
+            <ul class="chips chips--small" data-tags="React, TypeScript, Python, TensorFlow"></ul>
+          </a>
         </div>
       </div>
     </section>
